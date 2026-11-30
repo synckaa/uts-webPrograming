@@ -1,12 +1,14 @@
 -- ============================================================
 -- audio_shop.sql
--- Skema database untuk prototipe SoundHub (tanpa seed data)
--- Catatan:
---   1. Dijalankan pada database/schema aktif di phpMyAdmin
---      (atau buat database dulu dari tab Databases/SQL).
---   2. Query pencarian/aplikasi dipisah ke kode backend agar
---      aman menggunakan prepared statement (? / bind param).
+-- Skema + data contoh untuk prototipe SoundHub
+-- Target: MySQL 8.x / MariaDB 10.4+
+-- Cara pakai: phpMyAdmin > tab Import, atau mysql -u root -p < audio_shop.sql
+-- PERHATIAN: database audio_shop yang sudah ada akan DIHAPUS lalu dibuat ulang.
 -- ============================================================
+
+DROP DATABASE IF EXISTS audio_shop;
+CREATE DATABASE audio_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE audio_shop;
 
 SET NAMES utf8mb4;
 
@@ -127,3 +129,4 @@ CREATE TABLE transaction_items (
   CONSTRAINT chk_transaction_item_price CHECK (price >= 0),
   CONSTRAINT chk_transaction_item_subtotal CHECK (subtotal >= 0)
 ) ENGINE=InnoDB;
+
